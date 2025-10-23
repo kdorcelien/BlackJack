@@ -23,10 +23,19 @@ public class Hand {
 // the value of each card - and adds up all values
     public int getValue() {
         int value = 0;
+        int aceCount = 0;
         for (Card card : cards) {
             card.flip(); // turn the card over to see the value
             value += card.getPointValue();
+
+            if (card.getValue().equals("A")) {
+                aceCount++;
+            }
             card.flip(); // hide the card again
+
+        }while (value > 21 && aceCount > 0) {
+            value -= 10;  // Convert one Ace from 11 to 1
+            aceCount--;
         }
         return value;
     }
