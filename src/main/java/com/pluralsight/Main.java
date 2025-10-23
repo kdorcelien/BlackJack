@@ -21,8 +21,7 @@ public class Main {
         // STEP 3: Get each player's name and create their hand
         for (int i = 0; i < numPlayers; i++) {
             System.out.print("Enter player " + (i + 1) + "'s name: ");
-            String name = scanner.nextLine();
-            playerNames.add(name);
+            playerNames.add(scanner.nextLine());
             playerHands.add(new Hand());
         }
 
@@ -42,8 +41,7 @@ public class Main {
         System.out.println("=== HANDS ===");
         for (int i = 0; i < numPlayers; i++) {
             int score = playerHands.get(i).getValue();
-            String bustStatus = (score > 21) ? " (BUST!)" : "";
-            System.out.println(playerNames.get(i) + ": " + score + bustStatus);
+            System.out.println(playerNames.get(i) + ": " + score);
         }
 
         // STEP 7: Determine winner
@@ -61,8 +59,7 @@ public class Main {
         for (int i = 0; i < names.size(); i++) {
             int score = hands.get(i).getValue();
 
-            if (score <= 21) {  // Only consider non-bust hands
-                if (score > bestScore) {
+            if (score <= 21 && score > bestScore) {
                     // New best score!
                     bestScore = score;
                     winner = names.get(i);
@@ -73,26 +70,26 @@ public class Main {
                     winner += " and " + names.get(i);
                 }
             }
-        }
+
 
         // Display results
         System.out.println("\n=== RESULTS ===");
         if (bestScore == 0) {
-            System.out.println("Everyone busted! No winner. 💥");
+            System.out.println("Everyone busted! No winner. ");
         } else if (winnerCount == 1) {
             if (bestScore == 21) {
-                System.out.println("🎉 BLACKJACK! " + winner + " wins with 21! 🎉");
+                System.out.println(" BLACKJACK! " + winner + " wins with 21! ");
             } else {
-                System.out.println("🏆 " + winner + " wins with " + bestScore + "! 🏆");
+                System.out.println(winner + " wins with " + bestScore + "! ");
             }
         } else {
-            System.out.println("🤝 It's a tie! " + winner + " all have " + bestScore + "!");
+            System.out.println(" It's a tie! " + winner + " all have " + bestScore + "!");
         }
     }
 
     public static void homeScreen() {
         System.out.println("╔════════════════════════════════╗");
-        System.out.println("║   Welcome to BLACKJACK! 🃏     ║");
+        System.out.println("║   Welcome to BLACKJACK!        ║");
         System.out.println("╚════════════════════════════════╝");
         System.out.println("Hope you're ready to lose some money");
         System.out.println("Or go home a Millionaire!");

@@ -23,11 +23,10 @@ public class MainApp {
         deck.shuffle();
 // deal 5 cards
         for (int i = 0; i < 2; i++) {
-// get a card from the deck
-            Card card = deck.deal();
+
 // deal that card to the hand
-            player1hand.deal(card);
-            player2hand.deal(card);
+            player1hand.deal(deck.deal());
+            player2hand.deal(deck.deal());
         }
         int player1Score = player1hand.getValue();
         int player2Score = player2hand.getValue();
@@ -36,6 +35,7 @@ public class MainApp {
         System.out.println(player2Name + ", hand is worth " + player2Score);
 
         determineWinner(player1Name, player1Score, player2Name, player2Score);
+
         scanner.close();
 
     }
@@ -61,15 +61,11 @@ public class MainApp {
         }
     }
 
-public static void players(){
-    System.out.println("How many players will be participating: ");
-}
-
     public static void homeScreen() {
-           System.out.println("Welcome to blackjack");
-           System.out.println("Hope you're ready to lose some money");
-           System.out.println("Or go home a Millionaire");
-           System.out.println("Let's blackjack");
+        System.out.println("Welcome to blackjack");
+        System.out.println("Hope you're ready to lose some money");
+        System.out.println("Or go home a Millionaire");
+        System.out.println("Let's blackjack");
         System.out.println();
     }
 

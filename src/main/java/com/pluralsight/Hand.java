@@ -39,6 +39,17 @@ public class Hand {
         }
         return value;
     }
+
+
+    public void showHand(String playerName) {
+        System.out.print(playerName + "'s hand: ");
+        for (Card card : cards) {
+            card.flip();  // Show card
+            System.out.print(card.getValue() + " of " + card.getSuit() + " | ");
+            card.flip();  // Hide again
+        }
+        System.out.println("Total: " + getValue());
+    }
 }
 
 
